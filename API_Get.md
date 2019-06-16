@@ -53,20 +53,23 @@ Response:
 {
     "code": 0,
     "data": 
-        [
-            {
-                "device_name": "MyOwnDeviceName"
-            },
-            {
-                "device_name": "MyOtherDevice"
-            },
-            {
-                "device_name": "Car"
-            },
-            {
-                "device_name": "MyMobile"
-            }
-        ]
+        {
+            "devices":
+                [
+                    {
+                        "device_name": "MyOwnDeviceName"
+                    },
+                    {
+                        "device_name": "MyOtherDevice"
+                    },
+                    {
+                        "device_name": "Car"
+                    },
+                    {
+                        "device_name": "MyMobile"
+                    }
+                ]
+        }
 }
 ```
 
@@ -105,17 +108,20 @@ Response:
 {
     "code": 0,
     "data":
-        [
-            {
-                "device_name": "MyOwnDeviceName",
-                "utctime": 1524822825,
-                "iv": "c46632130fd2b9b60a74ff4efeb08192",
-                "lat": "7dc5139644f1a5e6ea1a60c1e17cfc40",
-                "lon": "8502f671fa44c53f9fa3d1e3d2d29bc5",
-                "alt": "da3e1be53dca26bb7cf4f8ba70994c77",
-                "speed": "16f7a101537587ee3fa483cbfc5ce2e1"
-            }
-        ]
+        {
+            "locations":
+                [
+                    {
+                        "device_name": "MyOwnDeviceName",
+                        "utctime": 1524822825,
+                        "iv": "c46632130fd2b9b60a74ff4efeb08192",
+                        "lat": "7dc5139644f1a5e6ea1a60c1e17cfc40",
+                        "lon": "8502f671fa44c53f9fa3d1e3d2d29bc5",
+                        "alt": "da3e1be53dca26bb7cf4f8ba70994c77",
+                        "speed": "16f7a101537587ee3fa483cbfc5ce2e1"
+                    }
+                ]
+        }
 }
 ```
 
@@ -128,36 +134,39 @@ https://alertr.de/chasr/get.php?mode=last&device=MyOwnDeviceName&limit=3
 Response:
 {
     "code": 0,
-    "data": 
-        [
-            {
-                "device_name": "MyOwnDeviceName",
-                "utctime": 1524822825,
-                "iv": "c46632130fd2b9b60a74ff4efeb08192",
-                "lat": "7dc5139644f1a5e6ea1a60c1e17cfc40",
-                "lon": "8502f671fa44c53f9fa3d1e3d2d29bc5",
-                "alt": "da3e1be53dca26bb7cf4f8ba70994c77",
-                "speed": "16f7a101537587ee3fa483cbfc5ce2e1"
-            },
-            {
-                "device_name": "MyOwnDeviceName",
-                "utctime": 1524822765,
-                "iv":" 5cc356d00b2429c1b8983dc7606cb435",
-                "lat": "f27bddaa767e56775e2e182c6faf8da6",
-                "lon": "cdd79799211521daab9c350074fa0066",
-                "alt": "b33ec6a9a3d5e22e0832a01f19d19d65",
-                "speed": "81b009ef1aeeebf5f723f417877b4ca5"
-            },
-            {
-                "device_name":"MyOwnDeviceName",
-                "utctime": 1524822761,
-                "iv": "1c149e4cc2a244a4a51055e011171d15",
-                "lat": "447cbbf53d441a433172328b84340215",
-                "lon": "0664951c3adcd34976fabc01d2d6cccf",
-                "alt": "5faf7a9247e3329e269c83643a83d097",
-                "speed": "df9af0164699861369dda09124593d5d"
-            }
-        ]
+    "data":
+        {
+            "locations":
+                [
+                    {
+                        "device_name": "MyOwnDeviceName",
+                        "utctime": 1524822825,
+                        "iv": "c46632130fd2b9b60a74ff4efeb08192",
+                        "lat": "7dc5139644f1a5e6ea1a60c1e17cfc40",
+                        "lon": "8502f671fa44c53f9fa3d1e3d2d29bc5",
+                        "alt": "da3e1be53dca26bb7cf4f8ba70994c77",
+                        "speed": "16f7a101537587ee3fa483cbfc5ce2e1"
+                    },
+                    {
+                        "device_name": "MyOwnDeviceName",
+                        "utctime": 1524822765,
+                        "iv":" 5cc356d00b2429c1b8983dc7606cb435",
+                        "lat": "f27bddaa767e56775e2e182c6faf8da6",
+                        "lon": "cdd79799211521daab9c350074fa0066",
+                        "alt": "b33ec6a9a3d5e22e0832a01f19d19d65",
+                        "speed": "81b009ef1aeeebf5f723f417877b4ca5"
+                    },
+                    {
+                        "device_name":"MyOwnDeviceName",
+                        "utctime": 1524822761,
+                        "iv": "1c149e4cc2a244a4a51055e011171d15",
+                        "lat": "447cbbf53d441a433172328b84340215",
+                        "lon": "0664951c3adcd34976fabc01d2d6cccf",
+                        "alt": "5faf7a9247e3329e269c83643a83d097",
+                        "speed": "df9af0164699861369dda09124593d5d"
+                    }
+                ]
+        }
 }
 ```
 
@@ -200,37 +209,40 @@ Response:
 {
     "code": 0,
     "data":
-        [
-            {
-                "device_name": "MyOwnDeviceName",
-                "utctime": 1525550440,
-                "iv": "c46632130fd2b9b60a74ff4efeb08192",
-                "lat": "7dc5139644f1a5e6ea1a60c1e17cfc40",
-                "lon": "8502f671fa44c53f9fa3d1e3d2d29bc5",
-                "alt": "da3e1be53dca26bb7cf4f8ba70994c77",
-                "speed": "16f7a101537587ee3fa483cbfc5ce2e1"
-            },
-            {
-                "device_name": "MyOwnDeviceName",
-                "utctime": 1525550445,
-                "iv":" 5cc356d00b2429c1b8983dc7606cb435",
-                "lat": "f27bddaa767e56775e2e182c6faf8da6",
-                "lon": "cdd79799211521daab9c350074fa0066",
-                "alt": "b33ec6a9a3d5e22e0832a01f19d19d65",
-                "speed": "81b009ef1aeeebf5f723f417877b4ca5"
-            },
+        {
+            "locations":
+                [
+                    {
+                        "device_name": "MyOwnDeviceName",
+                        "utctime": 1525550440,
+                        "iv": "c46632130fd2b9b60a74ff4efeb08192",
+                        "lat": "7dc5139644f1a5e6ea1a60c1e17cfc40",
+                        "lon": "8502f671fa44c53f9fa3d1e3d2d29bc5",
+                        "alt": "da3e1be53dca26bb7cf4f8ba70994c77",
+                        "speed": "16f7a101537587ee3fa483cbfc5ce2e1"
+                    },
+                    {
+                        "device_name": "MyOwnDeviceName",
+                        "utctime": 1525550445,
+                        "iv":" 5cc356d00b2429c1b8983dc7606cb435",
+                        "lat": "f27bddaa767e56775e2e182c6faf8da6",
+                        "lon": "cdd79799211521daab9c350074fa0066",
+                        "alt": "b33ec6a9a3d5e22e0832a01f19d19d65",
+                        "speed": "81b009ef1aeeebf5f723f417877b4ca5"
+                    },
 
-            [...]
+                    [...]
 
-            {
-                "device_name":"MyOwnDeviceName",
-                "utctime": 1525618651,
-                "iv": "1c149e4cc2a244a4a51055e011171d15",
-                "lat": "447cbbf53d441a433172328b84340215",
-                "lon": "0664951c3adcd34976fabc01d2d6cccf",
-                "alt": "5faf7a9247e3329e269c83643a83d097",
-                "speed": "df9af0164699861369dda09124593d5d"
-            }
-        ]
+                    {
+                        "device_name":"MyOwnDeviceName",
+                        "utctime": 1525618651,
+                        "iv": "1c149e4cc2a244a4a51055e011171d15",
+                        "lat": "447cbbf53d441a433172328b84340215",
+                        "lon": "0664951c3adcd34976fabc01d2d6cccf",
+                        "alt": "5faf7a9247e3329e269c83643a83d097",
+                        "speed": "df9af0164699861369dda09124593d5d"
+                    }
+                ]
+        }
 }
 ```

@@ -39,9 +39,13 @@ The request contains the following HTTP GET parameters:
 
 * `mode` has to be provided with the value `devices` in order to return a list of all stored devices for the authenticated user.
 
-The response will be provided in JSON format. The `code` field gives the error code of the request. The different error codes are explained on the [Error Codes](API_Error_Codes) page. The `data` field contains an array of the existing devices. Each device contains the following fields:
+The response will be provided in JSON format. The `code` field gives the error code of the request. The different error codes are explained on the [Error Codes](API_Error_Codes) page. The `data` field contains a dictionary of the requested data. The requested data consists of the following fields:
+
+The `device` field contains an array of the existing devices. Each device contains the following fields:
 
 * `device_name`: The name of the device.
+
+The `avail_slots` field contains the number of device slots for your user on the server (meaning how many devices you can store on the server).
 
 An example request and response looks like the following:
 
@@ -68,7 +72,8 @@ Response:
                     {
                         "device_name": "MyMobile"
                     }
-                ]
+                ],
+            "avail_slots": 5,
         }
 }
 ```
@@ -88,7 +93,9 @@ The request contains the following HTTP GET parameters:
 * `device` has to be provided with the name of the device the GPS data is requested for.
 * `limit` can be provided to get more than just one GPS position for the device. The maximum amount of last GPS positions is set to 1000.
 
-The response will be provided in JSON format. The `code` field gives the error code of the request. The different error codes are explained on the [Error Codes](API_Error_Codes) page. The `data` field contains an array of the requested GPS data. Each GPS position contains the following fields:
+The response will be provided in JSON format. The `code` field gives the error code of the request. The different error codes are explained on the [Error Codes](API_Error_Codes) page. The `data` field contains a dictionary of the requested data. The requested data consists of the following fields:
+
+The `locations` field contains an array of the requested GPS data. Each GPS position contains the following fields:
 
 * `device_name`: The name of the device.
 * `utctime`: The UTC time of the GPS position (given as UNIX timestamp).
@@ -189,7 +196,9 @@ The request contains the following HTTP GET parameters:
 
 * `end` has to be provided as the end of the time frame the GPS data is requested for. It has to contain the UTC time given as UNIX timestamp.
 
-The response will be provided in JSON format. The `code` field gives the error code of the request. The different error codes are explained on the [Error Codes](API_Error_Codes) page. The `data` field contains an array of the requested GPS data. Each GPS position contains the following fields:
+The response will be provided in JSON format. The `code` field gives the error code of the request. The different error codes are explained on the [Error Codes](API_Error_Codes) page. The `data` field contains a dictionary of the requested data. The requested data consists of the following fields:
+
+The `locations` field contains an array of the requested GPS data. Each GPS position contains the following fields:
 
 * `device_name`: The name of the device.
 * `utctime`: The UTC time of the GPS position (given as UNIX timestamp).

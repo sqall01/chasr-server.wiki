@@ -104,6 +104,7 @@ The `locations` field contains an array of the requested GPS data. Each GPS posi
 * `lon`: The encrypted longitude of the GPS position in PKCS#7 format as HEX string (exactly 32 characters).
 * `alt`: The encrypted altitude of the GPS position in PKCS#7 format as HEX string (exactly 32 characters).
 * `speed`: The encrypted speed of the GPS position in PKCS#7 format as HEX string (exactly 32 characters).
+* `authtag`: The HMAC-SHA256 build from the unencrypted values in the form HMAC(`device_name` | `utctime` | `lat` | `lon` | `alt` | `speed`) as HEX (exactly 64 characters).
 
 An example request and response to obtain only the last GPS position for the device `MyOwnDeviceName` looks like the following:
 
@@ -125,7 +126,8 @@ Response:
                         "lat": "7dc5139644f1a5e6ea1a60c1e17cfc40",
                         "lon": "8502f671fa44c53f9fa3d1e3d2d29bc5",
                         "alt": "da3e1be53dca26bb7cf4f8ba70994c77",
-                        "speed": "16f7a101537587ee3fa483cbfc5ce2e1"
+                        "speed": "16f7a101537587ee3fa483cbfc5ce2e1",
+                        "authtag": "b894e85e75d280c4859c3d35016ab72d6d42a53d1c1928bf1a501cdbeb486380"
                     }
                 ]
         }
@@ -152,7 +154,8 @@ Response:
                         "lat": "7dc5139644f1a5e6ea1a60c1e17cfc40",
                         "lon": "8502f671fa44c53f9fa3d1e3d2d29bc5",
                         "alt": "da3e1be53dca26bb7cf4f8ba70994c77",
-                        "speed": "16f7a101537587ee3fa483cbfc5ce2e1"
+                        "speed": "16f7a101537587ee3fa483cbfc5ce2e1",
+                        "authtag": "b894e85e75d280c4859c3d35016ab72d6d42a53d1c1928bf1a501cdbeb486380"
                     },
                     {
                         "device_name": "MyOwnDeviceName",
@@ -161,7 +164,8 @@ Response:
                         "lat": "f27bddaa767e56775e2e182c6faf8da6",
                         "lon": "cdd79799211521daab9c350074fa0066",
                         "alt": "b33ec6a9a3d5e22e0832a01f19d19d65",
-                        "speed": "81b009ef1aeeebf5f723f417877b4ca5"
+                        "speed": "81b009ef1aeeebf5f723f417877b4ca5",
+                        "authtag": "c18db735bfad105500290ed4d6ae0e759f7b04d2efdc77e8b1a68e6faf2759b3"
                     },
                     {
                         "device_name":"MyOwnDeviceName",
@@ -170,7 +174,8 @@ Response:
                         "lat": "447cbbf53d441a433172328b84340215",
                         "lon": "0664951c3adcd34976fabc01d2d6cccf",
                         "alt": "5faf7a9247e3329e269c83643a83d097",
-                        "speed": "df9af0164699861369dda09124593d5d"
+                        "speed": "df9af0164699861369dda09124593d5d",
+                        "authtag": "255d242ce84f1e6b63a36b5580da2d3e8cd3012ee4b91f427f40269d998d4db5"
                     }
                 ]
         }
@@ -207,6 +212,7 @@ The `locations` field contains an array of the requested GPS data. Each GPS posi
 * `lon`: The encrypted longitude of the GPS position in PKCS#7 format as HEX string (exactly 32 characters).
 * `alt`: The encrypted altitude of the GPS position in PKCS#7 format as HEX string (exactly 32 characters).
 * `speed`: The encrypted speed of the GPS position in PKCS#7 format as HEX string (exactly 32 characters).
+* `authtag`: The HMAC-SHA256 build from the unencrypted values in the form HMAC(`device_name` | `utctime` | `lat` | `lon` | `alt` | `speed`) as HEX (exactly 64 characters).
 
 An example request and response to obtain the GPS positions stored for the device `MyOwnDeviceName` from 5th of May 2018 20:00:00 until 6th of May 2018 15:00:00 looks like the following:
 
@@ -228,7 +234,8 @@ Response:
                         "lat": "7dc5139644f1a5e6ea1a60c1e17cfc40",
                         "lon": "8502f671fa44c53f9fa3d1e3d2d29bc5",
                         "alt": "da3e1be53dca26bb7cf4f8ba70994c77",
-                        "speed": "16f7a101537587ee3fa483cbfc5ce2e1"
+                        "speed": "16f7a101537587ee3fa483cbfc5ce2e1",
+                        "authtag": "b894e85e75d280c4859c3d35016ab72d6d42a53d1c1928bf1a501cdbeb486380"
                     },
                     {
                         "device_name": "MyOwnDeviceName",
@@ -237,7 +244,8 @@ Response:
                         "lat": "f27bddaa767e56775e2e182c6faf8da6",
                         "lon": "cdd79799211521daab9c350074fa0066",
                         "alt": "b33ec6a9a3d5e22e0832a01f19d19d65",
-                        "speed": "81b009ef1aeeebf5f723f417877b4ca5"
+                        "speed": "81b009ef1aeeebf5f723f417877b4ca5",
+                        "authtag": "c18db735bfad105500290ed4d6ae0e759f7b04d2efdc77e8b1a68e6faf2759b3"
                     },
 
                     [...]
@@ -249,7 +257,8 @@ Response:
                         "lat": "447cbbf53d441a433172328b84340215",
                         "lon": "0664951c3adcd34976fabc01d2d6cccf",
                         "alt": "5faf7a9247e3329e269c83643a83d097",
-                        "speed": "df9af0164699861369dda09124593d5d"
+                        "speed": "df9af0164699861369dda09124593d5d",
+                        "authtag": "255d242ce84f1e6b63a36b5580da2d3e8cd3012ee4b91f427f40269d998d4db5"
                     }
                 ]
         }
